@@ -9,6 +9,8 @@
  *   matice – několik položek hodnocených na stejné škále
  *   text   – volná odpověď
  *   email  – nepovinný e-mail se souhlasem se zpracováním
+ *   cislo  – celé číslo
+ *   pocty  – počet odpovědí u každé možnosti (třídní záznam učitele)
  * Volitelně `zobrazit: { id, hodnoty: [...] }` – otázka se ukáže jen při dané odpovědi.
  */
 (function () {
@@ -94,6 +96,19 @@
       });
       tab.appendChild(tb);
       obal.appendChild(tab);
+    } else if (q.typ === 'cislo') {
+      obal.appendChild(el('input', { type: 'number', className: 'cislo', name: q.id, min: '0', max: '999', inputmode: 'numeric', 'aria-label': q.otazka }));
+    } else if (q.typ === 'pocty') {
+      var seznam = el('div', { className: 'pocty' });
+      q.volby.forEach(function (v, i) {
+        var id = q.id + '_' + i;
+        var radek = el('label', { className: 'pocet', for: id });
+        if (v.ikona) radek.appendChild(el('span', { className: 'ikona', 'aria-hidden': 'true', text: v.ikona }));
+        radek.appendChild(el('span', { className: 'popis', text: volbaText(v) }));
+        radek.appendChild(el('input', { type: 'number', id: id, name: q.id + '_' + i, min: '0', max: '999', inputmode: 'numeric', placeholder: 'počet' }));
+        seznam.appendChild(radek);
+      });
+      obal.appendChild(seznam);
     } else if (q.typ === 'text') {
       obal.appendChild(el('textarea', { name: q.id, 'aria-label': q.otazka, maxlength: '1500' }));
     } else if (q.typ === 'email') {
@@ -126,6 +141,14 @@
       var jine2 = form.querySelector('input[name="' + q.id + '__jine"]');
       if (hod === JINE && jine2 && jine2.value.trim()) hod = JINE + ': ' + jine2.value.trim();
       return hod;
+    }
+    if (q.typ === 'pocty') {
+      var pocty = {};
+      q.volby.forEach(function (v, i) {
+        var p = form.querySelector('input[name="' + q.id + '_' + i + '"]');
+        pocty[volbaText(v)] = p ? p.value.trim() : '';
+      });
+      return pocty;
     }
     if (q.typ === 'matice') {
       var out = {};
@@ -165,7 +188,19 @@
       blok.querySelectorAll('tr.chyba').forEach(function (r) { r.classList.remove('chyba'); });
       if (!blok.hidden) {
         var h = hodnoty(form, q);
-        if (q.povinna) {
+        if (q.typ === 'pocty') {
+          var vsechny = Object.keys(h).map(function (k) { return h[k]; });
+          var vyplnene = vsechny.filter(function (x) { return x !== ''; });
+          if (vyplnene.some(function (x) { return !/^\d+$/.test(x); })) chyba = 'Zadávejte jen celá čísla.';
+          else if (q.povinna && vyplnene.length === 0) chyba = 'Zapište počty (nulu můžete nechat prázdnou).';
+          else if (D.pocetZaku) {
+            var celkem = form.querySelector('[name="' + D.pocetZaku + '"]').value;
+            var soucet = vyplnene.reduce(function (s, x) { return s + Number(x); }, 0);
+            if (celkem && soucet > Number(celkem)) chyba = 'Součet (' + soucet + ') je vyšší než počet přítomných žáků (' + celkem + ').';
+          }
+        } else if (q.typ === 'cislo' && h !== '' && !/^\d+$/.test(h)) {
+          chyba = 'Zadejte celé číslo.';
+        } else if (q.povinna) {
           if (q.typ === 'matice') {
             var chybi = q.polozky.filter(function (p) { return !h[p.id]; });
             chybi.forEach(function (p) { blok.querySelector('tr[data-polozka="' + p.id + '"]').classList.add('chyba'); });
@@ -198,7 +233,11 @@
       var blok = form.querySelector('[data-id="' + q.id + '"]');
       if (blok.hidden) return;
       var h = hodnoty(form, q);
-      if (q.typ === 'matice') {
+      if (q.typ === 'pocty') {
+        Object.keys(h).forEach(function (k) {
+          odpovedi.push({ sloupec: q.sloupec + ': ' + k, hodnota: h[k] === '' ? '0' : h[k] });
+        });
+      } else if (q.typ === 'matice') {
         q.polozky.forEach(function (p) {
           odpovedi.push({ sloupec: q.sloupec + ': ' + p.sloupec, hodnota: h[p.id] });
         });

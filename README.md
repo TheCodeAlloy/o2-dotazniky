@@ -5,7 +5,8 @@
 | Soubor | Pro koho |
 | --- | --- |
 | `index.html` | rozcestník se čtyřmi odkazy |
-| `zaci.html` | žáci (1. stupeň, vyplňují ve třídě s učitelem; po odeslání lze vyplnit další žák) |
+| `zaci.html` | žáci od 4. třídy (vyplňují sami ve škole; po odeslání lze vyplnit další žák) |
+| `zaci-tridy.html` | žáci 1.–3. třídy: učitel zapíše za třídu počty kartiček 🙂 / 🙁 / 🤷 |
 | `pracovnici.html` | učitelé, vychovatelé, asistenti, vedení a další pracovníci |
 | `rodice.html` | rodiče a prarodiče žáků |
 | `verejnost.html` | veřejnost, pedagogové jiných škol, senioři |
@@ -16,7 +17,7 @@ Společné soubory: `style.css` (vzhled), `dotaznik.js` (vykreslení a odeslán�
 
 1. Otevřete tabulku **Analýza potřeb – odpovědi z dotazníků (O2 Bezpečně v síti 2027)** na sdíleném disku.
 2. **Rozšíření → Apps Script.** Smažte obsah souboru `Code.gs` a vložte obsah souboru `apps-script/Code.gs`. Uložte.
-3. V horní liště vyberte funkci **setup** a klikněte na **Spustit**. Google si vyžádá oprávnění, potvrďte je účtem, který má přístup k tabulce. V tabulce vzniknou listy Žáci, Pracovníci školy, Rodiče a Veřejnost.
+3. V horní liště vyberte funkci **setup** a klikněte na **Spustit**. Google si vyžádá oprávnění, potvrďte je účtem, který má přístup k tabulce. V tabulce vzniknou listy Žáci 4.–9. třída, Žáci 1.–3. třída (za třídu), Pracovníci školy, Rodiče a Veřejnost.
 4. **Nasadit → Nové nasazení →** typ **Webová aplikace**.
    - Spustit jako: **Já**
    - Kdo má přístup: **Kdokoli**
@@ -32,7 +33,8 @@ Repozitář → **Settings → Pages →** Source: *Deploy from a branch*, branc
 
 Odkazy pro jednotlivé skupiny:
 
-- `…/zaci.html`
+- `…/zaci.html` (od 4. třídy)
+- `…/zaci-tridy.html` (1.–3. třída, vyplňuje učitel)
 - `…/pracovnici.html`
 - `…/rodice.html`
 - `…/verejnost.html`
@@ -49,4 +51,4 @@ Na web školy stačí dát odkaz na rozcestník nebo přímo na jednotlivé dota
 
 ## Úprava otázek
 
-Typy otázek: `jedna` (jedna možnost), `vice` (více možností, `max`, `jine: true`), `skala` (1–5), `matice` (více položek na stejné škále), `text`, `email`. Podmíněné zobrazení: `zobrazit: { id: 'otazka', hodnoty: ['Ano'] }`.
+Typy otázek: `jedna` (jedna možnost), `vice` (více možností, `max`, `jine: true`), `skala` (1–5), `matice` (více položek na stejné škále), `cislo`, `pocty` (počty za třídu), `text`, `email`. Podmíněné zobrazení: `zobrazit: { id: 'otazka', hodnoty: ['Ano'] }`.

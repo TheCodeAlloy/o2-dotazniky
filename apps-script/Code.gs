@@ -11,7 +11,8 @@
  */
 
 var LISTY = {
-  zaci: 'Žáci',
+  zaci: 'Žáci 4.–9. třída',
+  zaci_tridy: 'Žáci 1.–3. třída (za třídu)',
   pracovnici: 'Pracovníci školy',
   rodice: 'Rodiče',
   verejnost: 'Veřejnost'

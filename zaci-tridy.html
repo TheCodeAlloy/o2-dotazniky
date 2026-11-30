@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Třídní záznam 1.–3. třída – Bezpečně na internetu</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <p class="skola">Základní škola zítřka, Česká Třebová</p>
+    <h1>Třídní záznam pro 1.–3. třídu</h1>
+    <p class="uvod">Mladší děti nevyplňují dotazník samy. Otázky s nimi proberete společně ve třídě a sem zapíšete, kolik dětí zvedlo kterou kartičku. Jeden záznam = jedna třída.</p>
+  </header>
+
+  <section class="navod">
+    <strong>Jak na to (asi 15 minut)</strong>
+    <ol>
+      <li>Každé dítě dostane tři kartičky: 🙂 ano, 🙁 ne, 🤷 nevím.</li>
+      <li>Otázku přečtěte nahlas a krátce vysvětlete. Děti mohou zavřít oči, aby se neovlivňovaly.</li>
+      <li>Na pokyn zvednou kartičku. Spočítejte je a zapište čísla. Nulu můžete nechat prázdnou.</li>
+      <li>Zajímavé postřehy dětí zapište na konec do poznámky (bez jmen).</li>
+    </ol>
+  </section>
+
+  <div id="dotaznik"></div>
+
+  <footer>Záznam je anonymní, ukládají se jen počty za třídu.</footer>
+</main>
+
+<script>
+var ANO_NE_NEVIM = [
+  { t: 'Ano', ikona: '🙂' },
+  { t: 'Ne', ikona: '🙁' },
+  { t: 'Nevím', ikona: '🤷' }
+];
+window.DOTAZNIK = {
+  skupina: 'zaci_tridy',
+  pocetZaku: 'pocet',
+  opakovat: 'Zapsat další třídu',
+  podekovani: 'Záznam za třídu jsme uložili. Děkujeme!',
+  otazky: [
+    { id: 'trida', typ: 'jedna', sloupec: 'Třída', povinna: true, mriz: true,
+      otazka: 'Třída',
+      volby: ['1. třída', '2. třída', '3. třída', 'Smíšená třída 1.–3.'] },
+
+    { id: 'pocet', typ: 'cislo', sloupec: 'Počet přítomných žáků', povinna: true,
+      otazka: 'Kolik dětí bylo přítomno?' },
+
+    { id: 'zarizeni', typ: 'pocty', sloupec: 'Vlastní mobil, tablet nebo hodinky', povinna: true,
+      otazka: '1. Máš mobil, tablet nebo chytré hodinky, které jsou jen tvoje?',
+      volby: ANO_NE_NEVIM },
+
+    { id: 'kazdy_den', typ: 'pocty', sloupec: 'Hry nebo videa každý den', povinna: true,
+      otazka: '2. Hraješ hry nebo koukáš na videa každý den?',
+      volby: ANO_NE_NEVIM },
+
+    { id: 'ai', typ: 'pocty', sloupec: 'Mluvil s AI', povinna: true,
+      otazka: '3. Povídal/a sis někdy s robotem nebo s umělou inteligencí, která odpovídá? (třeba v telefonu nebo ve hře)',
+      volby: ANO_NE_NEVIM },
+
+    { id: 'pravda', typ: 'pocty', sloupec: 'Je všechno ve videu pravda', povinna: true,
+      otazka: '4. Je všechno, co uvidíš v telefonu nebo ve videu, pravda?',
+      volby: ANO_NE_NEVIM },
+
+    { id: 'neprijemne', typ: 'pocty', sloupec: 'Něco nepříjemného online', povinna: true,
+      otazka: '5. Stalo se ti v telefonu nebo na tabletu něco, co tě vystrašilo nebo ti bylo nepříjemné?',
+      napoveda: 'Tady je „nevím“ i pro děti, které nechtějí odpovědět.',
+      volby: ANO_NE_NEVIM },
+
+    { id: 'svereni', typ: 'pocty', sloupec: 'Řekl by to dospělému', povinna: true,
+      otazka: '6. Kdyby se ti to stalo, řekl/a bys to mámě, tátovi nebo paní učitelce?',
+      volby: ANO_NE_NEVIM },
+
+    { id: 'pravidla', typ: 'pocty', sloupec: 'Pravidla doma', povinna: true,
+      otazka: '7. Máte doma pravidla, jak dlouho můžeš být na mobilu nebo tabletu?',
+      volby: ANO_NE_NEVIM },
+
+    { id: 'postrehy', typ: 'text', sloupec: 'Postřehy učitele', povinna: false,
+      otazka: 'Co děti říkaly, co je překvapilo nebo o čem chtěly mluvit?',
+      napoveda: 'Nepovinné. Neuvádějte jména.' },
+
+    { id: 'vyplnil', typ: 'jedna', sloupec: 'Vyplnil', povinna: false,
+      otazka: 'Záznam vyplnil/a:',
+      volby: ['Třídní učitel/ka', 'Jiný pedagog', 'Asistent/ka pedagoga'] }
+  ]
+};
+</script>
+<script src="config.js"></script>
+<script src="dotaznik.js"></script>
+</body>
+</html>
