@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dotazník pro pracovníky školy – digitální bezpečnost a AI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <p class="skola">Základní škola zítřka, Česká Třebová</p>
+    <h1>Dotazník pro pracovníky školy</h1>
+    <p class="uvod">Připravujeme projekt zaměřený na online bezpečnost, mediální gramotnost a odpovědné používání umělé inteligence. Chceme, aby vzdělávání odpovídalo tomu, co ve výuce opravdu potřebujete.</p>
+    <p class="pozn">Dotazník je anonymní a zabere asi 5 minut. Povinné otázky jsou označené hvězdičkou.</p>
+  </header>
+
+  <div id="dotaznik"></div>
+
+  <footer>Odpovědi slouží jen k analýze potřeb školy. Výsledky budeme zveřejňovat pouze souhrnně.</footer>
+</main>
+
+<script>
+window.DOTAZNIK = {
+  skupina: 'pracovnici',
+  otazky: [
+    { id: 'role', typ: 'jedna', sloupec: 'Role ve škole', povinna: true, jine: true,
+      otazka: 'Jaká je vaše role ve škole?',
+      volby: ['Učitel/ka 1. stupně', 'Učitel/ka 2. stupně', 'Vychovatel/ka', 'Asistent/ka pedagoga', 'Vedení školy', 'Nepedagogický pracovník'] },
+
+    { id: 'jistota', typ: 'matice', sloupec: 'Jistota', povinna: true,
+      otazka: 'Jak jistě se cítíte v těchto tématech?',
+      napoveda: '1 = vůbec si nevěřím, 5 = umím to učit a poradit',
+      stupne: ['1', '2', '3', '4', '5'],
+      polozky: [
+        { id: 'bezpecnost', t: 'Online bezpečnost (hesla, soukromí, podvody)', sloupec: 'online bezpečnost' },
+        { id: 'media', t: 'Mediální gramotnost (fake news, deepfake, ověřování)', sloupec: 'mediální gramotnost' },
+        { id: 'ai', t: 'Umělá inteligence: využití i rizika', sloupec: 'AI' },
+        { id: 'incident', t: 'Řešení kyberšikany nebo jiného online incidentu', sloupec: 'řešení incidentu' }
+      ] },
+
+    { id: 'ai_pouziti', typ: 'jedna', sloupec: 'Používá AI při práci', povinna: true,
+      otazka: 'Používáte nástroje AI (ChatGPT, Gemini, Copilot apod.) při přípravě výuky nebo při práci?',
+      volby: ['Pravidelně', 'Občas', 'Zkoušel/a jsem to', 'Ne'] },
+
+    { id: 'incident_rok', typ: 'jedna', sloupec: 'Řešil online situaci za poslední rok', povinna: true,
+      otazka: 'Řešil/a jste za poslední rok situaci spojenou s online chováním žáků?',
+      volby: ['Ano', 'Ne', 'Nevím, zda by se to počítalo'] },
+
+    { id: 'incident_typ', typ: 'vice', sloupec: 'Typ situace', povinna: false, jine: true,
+      zobrazit: { id: 'incident_rok', hodnoty: ['Ano', 'Nevím, zda by se to počítalo'] },
+      otazka: 'O jakou situaci šlo?',
+      napoveda: 'Můžete vybrat víc možností. Neuvádějte prosím jména.',
+      volby: ['Kyberšikana mezi žáky', 'Nevhodný obsah (videa, obrázky)', 'Kontakt s cizí osobou', 'Podvod nebo ukradený účet', 'Nadměrné používání mobilu nebo her', 'Šíření nepravdivých informací', 'Zneužití AI (úkoly, obrázky, deepfake)'] },
+
+    { id: 'portal', typ: 'jedna', sloupec: 'Portál O2 Bezpečně v síti', povinna: true,
+      otazka: 'Znáte portál O2 Bezpečně v síti (bezpecnevsiti.cz)?',
+      volby: ['Používám ho', 'Znám ho, ale nepoužívám', 'Neznám ho'] },
+
+    { id: 'forma', typ: 'vice', sloupec: 'Preferovaná forma vzdělávání', povinna: true, max: 2,
+      otazka: 'Jaká forma vzdělávání by vám nejvíc pomohla?',
+      napoveda: 'Vyberte nejvýš 2 možnosti.',
+      volby: ['Praktický workshop ve škole', 'Online webinář', 'Hotové lekce a pracovní listy do výuky', 'Sdílení zkušeností s kolegy', 'Konzultace s odborníkem při konkrétní situaci'] },
+
+    { id: 'temata', typ: 'vice', sloupec: 'Témata pro školení', povinna: true, max: 3,
+      otazka: 'Která témata jsou pro vás nejdůležitější?',
+      napoveda: 'Vyberte nejvýš 3.',
+      volby: ['AI ve výuce a kritické myšlení', 'Jak poznat fake news a deepfake', 'Kyberšikana a jak reagovat', 'Bezpečná hesla, účty a soukromí', 'Sociální sítě a digitální stopa', 'Zdravé používání technologií (screentime)', 'Komunikace s rodiči o online bezpečí'] },
+
+    { id: 'predmet', typ: 'text', sloupec: 'Kam by téma zařadil', povinna: false,
+      otazka: 'Ve kterém předmětu nebo situaci byste téma dokázal/a zařadit do své výuky?' },
+
+    { id: 'poznamka', typ: 'text', sloupec: 'Další potřeby a poznámky', povinna: false,
+      otazka: 'Co dalšího by vám v této oblasti pomohlo?' }
+  ]
+};
+</script>
+<script src="config.js"></script>
+<script src="dotaznik.js"></script>
+</body>
+</html>

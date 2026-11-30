@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dotazník pro rodiče – děti, mobily a AI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <p class="skola">Základní škola zítřka, Česká Třebová</p>
+    <h1>Dotazník pro rodiče a prarodiče</h1>
+    <p class="uvod">Připravujeme pro děti, učitele i rodiče vzdělávání o bezpečném internetu a umělé inteligenci. Zajímá nás, co řešíte doma a s čím by vám škola mohla pomoct.</p>
+    <p class="pozn">Dotazník je anonymní a zabere asi 5 minut. E-mail na konci je nepovinný.</p>
+  </header>
+
+  <div id="dotaznik"></div>
+
+  <footer>Odpovědi slouží k přípravě projektu a budou zpracovány pouze souhrnně.</footer>
+</main>
+
+<script>
+window.DOTAZNIK = {
+  skupina: 'rodice',
+  otazky: [
+    { id: 'kdo', typ: 'jedna', sloupec: 'Vyplňuje', povinna: true,
+      otazka: 'Dotazník vyplňuje:',
+      volby: ['Rodič', 'Prarodič', 'Jiný člen rodiny'] },
+
+    { id: 'vek', typ: 'vice', sloupec: 'Věk dětí', povinna: true,
+      otazka: 'Kolik let jsou vaše děti?',
+      napoveda: 'Můžete vybrat víc možností.',
+      volby: ['Do 6 let', '6–10 let (1. stupeň)', '11–15 let (2. stupeň)', '15 let a starší'] },
+
+    { id: 'zarizeni', typ: 'vice', sloupec: 'Vlastní zařízení dítěte', povinna: true,
+      otazka: 'Co má vaše dítě vlastní?',
+      napoveda: 'Můžete vybrat víc možností.',
+      volby: ['Mobilní telefon', 'Chytré hodinky', 'Tablet', 'Počítač nebo notebook', 'Herní konzoli', 'Nic z toho'] },
+
+    { id: 'rozhovor', typ: 'jedna', sloupec: 'Jak často mluví o online světě', povinna: true,
+      otazka: 'Jak často se s dítětem bavíte o tom, co dělá na mobilu nebo na internetu?',
+      volby: ['Skoro každý den', 'Několikrát za měsíc', 'Občas', 'Skoro nikdy'] },
+
+    { id: 'rozhovor_jak', typ: 'jedna', sloupec: 'Jak rozhovory probíhají', povinna: true,
+      zobrazit: { id: 'rozhovor', hodnoty: ['Skoro každý den', 'Několikrát za měsíc', 'Občas'] },
+      otazka: 'Jak tyto rozhovory obvykle probíhají?',
+      volby: ['Otevřeně a v klidu', 'Většinou dobře, někdy se pohádáme', 'Spíš napjatě, dítě o tom mluvit nechce'] },
+
+    { id: 'pravidla', typ: 'jedna', sloupec: 'Pravidla doma', povinna: true,
+      otazka: 'Máte doma pravidla pro používání mobilu, internetu a AI?',
+      volby: ['Ano, dohodli jsme se na nich společně', 'Ano, určili jsme je my rodiče', 'Ne, pravidla nemáme'] },
+
+    { id: 'kontrola', typ: 'jedna', sloupec: 'Rodičovská kontrola', povinna: true,
+      otazka: 'Používáte rodičovskou kontrolu (omezení času, aplikací, obsahu)?',
+      volby: ['Ano', 'Ne, nepotřebujeme ji', 'Ne, nevím, jak ji nastavit'] },
+
+    { id: 'ai_dite', typ: 'jedna', sloupec: 'Používá dítě AI', povinna: true,
+      otazka: 'Víte, zda vaše dítě používá umělou inteligenci (chatbot, AI v aplikacích a hrách)?',
+      volby: ['Ano, používá', 'Ne, nepoužívá', 'Nevím'] },
+
+    { id: 'obavy', typ: 'vice', sloupec: 'Největší obavy', povinna: true, max: 3, jine: true,
+      otazka: 'Co vás v online světě dětí nejvíc znepokojuje?',
+      napoveda: 'Vyberte nejvýš 3.',
+      volby: ['Čas strávený u obrazovky', 'Nevhodný obsah', 'Kyberšikana', 'Kontakt s cizími lidmi', 'Podvody a ukradené účty', 'Fake news a deepfake', 'AI, kterou dítě nekriticky věří', 'Vliv na spánek a psychiku'] },
+
+    { id: 'jistota', typ: 'skala', sloupec: 'Jistota v radách dítěti (1–5)', povinna: true,
+      otazka: 'Jak si věříte, že dítěti poradíte, když se mu online něco stane?',
+      popisky: ['vůbec si nevěřím', 'zvládnu to'] },
+
+    { id: 'akce', typ: 'jedna', sloupec: 'Účast na besedě nebo webináři', povinna: true,
+      otazka: 'Přišel/přišla byste na besedu nebo webinář o dětech a internetu?',
+      volby: ['Ano, osobně ve škole', 'Ano, online', 'Obojí mi vyhovuje', 'Spíš ne'] },
+
+    { id: 'cas', typ: 'jedna', sloupec: 'Vhodný čas', povinna: false,
+      zobrazit: { id: 'akce', hodnoty: ['Ano, osobně ve škole', 'Ano, online', 'Obojí mi vyhovuje'] },
+      otazka: 'Kdy vám to nejlépe vyhovuje?',
+      volby: ['Odpoledne (15–17 h)', 'Podvečer (17–19 h)', 'Večer (po 19 h)'] },
+
+    { id: 'tema', typ: 'text', sloupec: 'Téma nebo otázka pro odborníka', povinna: false,
+      otazka: 'Na co byste se chtěl/a odborníka zeptat?' },
+
+    { id: 'email', typ: 'email', sloupec: 'E-mail pro pozvánky', povinna: false,
+      otazka: 'Chcete dostávat pozvánky na besedy a webináře? Zadejte e-mail (nepovinné).',
+      souhlas: 'Souhlasím, aby Základní škola zítřka použila můj e-mail k zasílání pozvánek na akce projektu o digitální bezpečnosti. Souhlas mohu kdykoli odvolat na info@c1z.cz.' }
+  ]
+};
+</script>
+<script src="config.js"></script>
+<script src="dotaznik.js"></script>
+</body>
+</html>

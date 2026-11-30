@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dotazník pro veřejnost – bezpečně na internetu a s AI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <p class="skola">Základní škola zítřka, Česká Třebová</p>
+    <h1>Dotazník pro veřejnost</h1>
+    <p class="uvod">Chystáme sérii bezplatných online webinářů o bezpečném internetu, podvodech a umělé inteligenci. Pomozte nám vybrat témata, která vás opravdu zajímají.</p>
+    <p class="pozn">Dotazník je anonymní a zabere asi 4 minuty. E-mail na konci je nepovinný.</p>
+  </header>
+
+  <div id="dotaznik"></div>
+
+  <footer>Odpovědi slouží k přípravě projektu a budou zpracovány pouze souhrnně.</footer>
+</main>
+
+<script>
+window.DOTAZNIK = {
+  skupina: 'verejnost',
+  otazky: [
+    { id: 'kdo', typ: 'vice', sloupec: 'Kdo vyplňuje', povinna: true, jine: true,
+      otazka: 'Kdo jste?',
+      napoveda: 'Můžete vybrat víc možností.',
+      volby: ['Rodič dítěte z jiné školy', 'Prarodič', 'Pedagog nebo vychovatel z jiné školy', 'Pracuji s dětmi nebo mládeží (DDM, kroužky, knihovna)', 'Senior', 'Zajímá mě to obecně'] },
+
+    { id: 'odkud', typ: 'jedna', sloupec: 'Odkud', povinna: true,
+      otazka: 'Odkud jste?',
+      volby: ['Česká Třebová a okolí', 'Pardubický kraj', 'Brno a Jihomoravský kraj', 'Jinde v Česku'] },
+
+    { id: 'jistota', typ: 'skala', sloupec: 'Jistota na internetu (1–5)', povinna: true,
+      otazka: 'Jak jistě se cítíte na internetu?',
+      popisky: ['velmi nejistě', 'velmi jistě'] },
+
+    { id: 'podvod', typ: 'vice', sloupec: 'Setkal se s', povinna: true,
+      otazka: 'Setkal/a jste se za poslední rok s něčím z tohoto?',
+      napoveda: 'Můžete vybrat víc možností.',
+      volby: ['Podvodná SMS nebo e-mail', 'Falešný účet nebo profil', 'Podvodná reklama nebo e-shop', 'Telefonát od „banky“ nebo „policie“', 'Video nebo hlas vytvořený AI (deepfake)', 'Nic z toho'] },
+
+    { id: 'deepfake', typ: 'jedna', sloupec: 'Pozná obsah z AI', povinna: true,
+      otazka: 'Poznáte, že obrázek, video nebo text vytvořila umělá inteligence?',
+      volby: ['Ano', 'Spíš ano', 'Spíš ne', 'Ne'] },
+
+    { id: 'ai', typ: 'jedna', sloupec: 'Používá AI', povinna: true,
+      otazka: 'Používáte sám/sama nástroje umělé inteligence (ChatGPT, Gemini, Copilot apod.)?',
+      volby: ['Pravidelně', 'Občas', 'Zkoušel/a jsem to', 'Ne'] },
+
+    { id: 'temata', typ: 'vice', sloupec: 'Zajímavá témata webinářů', povinna: true, max: 3, jine: true,
+      otazka: 'Která témata webinářů by vás zajímala?',
+      napoveda: 'Vyberte nejvýš 3.',
+      volby: ['První mobil dítěte a rodičovská kontrola', 'AI doma: jak s dětmi mluvit o ChatGPT a spol.', 'Deepfake, hoaxy a podvody: jak nenaletět', 'Kyberšikana, sexting a co dělat, když se něco děje', 'AI a kritické myšlení ve výuce (pro pedagogy)', 'Bezpečně online pro seniory: phishing, falešné účty, podvodné SMS'] },
+
+    { id: 'forma', typ: 'jedna', sloupec: 'Forma účasti', povinna: true,
+      otazka: 'Jak byste se chtěl/a zúčastnit?',
+      volby: ['Online webinář', 'Osobně v České Třebové', 'Obojí mi vyhovuje', 'Spíš se nezúčastním'] },
+
+    { id: 'cas', typ: 'jedna', sloupec: 'Vhodný čas', povinna: false,
+      zobrazit: { id: 'forma', hodnoty: ['Online webinář', 'Osobně v České Třebové', 'Obojí mi vyhovuje'] },
+      otazka: 'Kdy vám to nejlépe vyhovuje?',
+      volby: ['Dopoledne', 'Odpoledne (15–17 h)', 'Podvečer (17–19 h)', 'Večer (po 19 h)'] },
+
+    { id: 'email', typ: 'email', sloupec: 'E-mail pro pozvánky', povinna: false,
+      otazka: 'Chcete dostat pozvánku na webináře? Zadejte e-mail (nepovinné).',
+      souhlas: 'Souhlasím, aby Základní škola zítřka použila můj e-mail k zasílání pozvánek na akce projektu o digitální bezpečnosti. Souhlas mohu kdykoli odvolat na info@c1z.cz.' }
+  ]
+};
+</script>
+<script src="config.js"></script>
+<script src="dotaznik.js"></script>
+</body>
+</html>
