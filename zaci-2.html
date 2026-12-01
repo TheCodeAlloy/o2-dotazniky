@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dotazník pro žáky – 2. třída</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <p class="skola">Základní škola zítřka, Česká Třebová · 2. třída</p>
+    <p class="hlavni-obrazek" aria-hidden="true">📱🎮🙂</p>
+    <h1>Jak to máš s telefonem a internetem?</h1>
+    <p class="uvod">Ahoj! Zeptáme se tě na pár věcí. Klikni na obrázek, který platí pro tebe. Na 🔊 ti otázku přečteme.</p>
+    <p class="pozn">Vyplnění trvá asi 4 minuty. Když něčemu nerozumíš, zeptej se paní učitelky nebo pana učitele.</p>
+  </header>
+
+  <div id="dotaznik"></div>
+
+  <p class="pomoc">Trápí tě něco, co se ti stalo na internetu? Řekni to rodičům nebo paní učitelce. Můžeš také zdarma a anonymně zavolat na <strong>Linku bezpečí 116 111</strong>.</p>
+  <footer>Dotazník slouží k přípravě projektu o bezpečném používání internetu a umělé inteligence. Odpovědi jsou anonymní.</footer>
+</main>
+
+<script>
+window.DOTAZNIK = {
+  "skupina": "zaci2",
+  "mladsi": true,
+  "predcitat": true,
+  "opakovat": "Vyplní další žák",
+  "podekovani": "Díky, že jsi nám pomohl/a! Tvoje odpovědi jsme uložili.",
+  "otazky": [
+    {
+      "id": "zarizeni",
+      "typ": "jedna",
+      "sloupec": "Vlastní zařízení",
+      "povinna": true,
+      "velke": true,
+      "otazka": "Máš svůj vlastní mobil nebo tablet?",
+      "volby": [
+        {
+          "t": "Ano, mobil",
+          "ikona": "📱"
+        },
+        {
+          "t": "Ano, tablet",
+          "ikona": "📲"
+        },
+        {
+          "t": "Ano, hodinky s telefonem",
+          "ikona": "⌚"
+        },
+        {
+          "t": "Ne",
+          "ikona": "🚫"
+        }
+      ]
+    },
+    {
+      "id": "jak_casto",
+      "typ": "jedna",
+      "sloupec": "Jak často online",
+      "povinna": true,
+      "velke": true,
+      "otazka": "Hraješ hry nebo koukáš na videa?",
+      "volby": [
+        {
+          "t": "Každý den",
+          "ikona": "🌞"
+        },
+        {
+          "t": "Někdy",
+          "ikona": "📅"
+        },
+        {
+          "t": "Skoro vůbec",
+          "ikona": "🌙"
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "typ": "jedna",
+      "sloupec": "Zkušenost s AI",
+      "povinna": true,
+      "velke": true,
+      "otazka": "Povídal/a sis někdy s robotem v telefonu nebo počítači, který ti odpovídá?",
+      "volby": [
+        {
+          "t": "Ano",
+          "ikona": "🤖"
+        },
+        {
+          "t": "Ne",
+          "ikona": "🙅"
+        },
+        {
+          "t": "Nevím",
+          "ikona": "🤷"
+        }
+      ]
+    },
+    {
+      "id": "pravda",
+      "typ": "jedna",
+      "sloupec": "Je vše na internetu pravda",
+      "povinna": true,
+      "velke": true,
+      "otazka": "Je pravda všechno, co uvidíš ve videu nebo v telefonu?",
+      "volby": [
+        {
+          "t": "Ano",
+          "ikona": "👍"
+        },
+        {
+          "t": "Ne",
+          "ikona": "👎"
+        },
+        {
+          "t": "Nevím",
+          "ikona": "🤷"
+        }
+      ]
+    },
+    {
+      "id": "heslo",
+      "typ": "jedna",
+      "sloupec": "Sdílení hesla",
+      "povinna": true,
+      "velke": true,
+      "otazka": "Kamarád chce tvoje heslo do hry. Dáš mu ho?",
+      "volby": [
+        {
+          "t": "Ano",
+          "ikona": "🔓"
+        },
+        {
+          "t": "Ne",
+          "ikona": "🔒"
+        },
+        {
+          "t": "Nevím",
+          "ikona": "🤷"
+        }
+      ]
+    },
+    {
+      "id": "osobni_udaje",
+      "typ": "jedna",
+      "sloupec": "Řekl by cizímu adresu",
+      "povinna": true,
+      "velke": true,
+      "otazka": "Někdo cizí ti ve hře napíše: „Kde bydlíš?“ Řekneš mu to?",
+      "volby": [
+        {
+          "t": "Ano",
+          "ikona": "🏠"
+        },
+        {
+          "t": "Ne",
+          "ikona": "🚫"
+        },
+        {
+          "t": "Nevím",
+          "ikona": "🤷"
+        }
+      ]
+    },
+    {
+      "id": "neprijemne",
+      "typ": "jedna",
+      "sloupec": "Nepříjemný zážitek online",
+      "povinna": true,
+      "velke": true,
+      "otazka": "Viděl/a jsi v telefonu nebo na tabletu něco, co tě vystrašilo nebo ti bylo nepříjemné?",
+      "volby": [
+        {
+          "t": "Ano",
+          "ikona": "😟"
+        },
+        {
+          "t": "Ne",
+          "ikona": "🙂"
+        },
+        {
+          "t": "Nechci říct",
+          "ikona": "🤐"
+        }
+      ]
+    },
+    {
+      "id": "komu",
+      "typ": "jedna",
+      "sloupec": "Komu by se svěřil",
+      "povinna": true,
+      "velke": true,
+      "otazka": "Kdyby se ti to stalo, komu to řekneš nejdřív?",
+      "volby": [
+        {
+          "t": "Mámě nebo tátovi",
+          "ikona": "👪"
+        },
+        {
+          "t": "Paní učitelce / panu učiteli",
+          "ikona": "🏫"
+        },
+        {
+          "t": "Kamarádovi",
+          "ikona": "🤝"
+        },
+        {
+          "t": "Nikomu",
+          "ikona": "🤐"
+        }
+      ]
+    },
+    {
+      "id": "pravidla",
+      "typ": "jedna",
+      "sloupec": "Pravidla doma",
+      "povinna": true,
+      "velke": true,
+      "otazka": "Máte doma pravidla, jak dlouho a co můžeš dělat na mobilu, tabletu nebo počítači?",
+      "volby": [
+        {
+          "t": "Ano",
+          "ikona": "✅"
+        },
+        {
+          "t": "Ne",
+          "ikona": "❌"
+        },
+        {
+          "t": "Nevím",
+          "ikona": "🤷"
+        }
+      ]
+    }
+  ]
+};
+</script>
+<script src="config.js"></script>
+<script src="dotaznik.js"></script>
+</body>
+</html>

@@ -11,6 +11,7 @@
 <main class="wrap">
   <header class="top">
     <p class="skola">Základní škola zítřka, Česká Třebová</p>
+    <p class="hlavni-obrazek" aria-hidden="true">🏫🤖🛡️</p>
     <h1>Dotazník pro pracovníky školy</h1>
     <p class="uvod">Připravujeme projekt zaměřený na online bezpečnost, mediální gramotnost a odpovědné používání umělé inteligence. Chceme, aby vzdělávání odpovídalo tomu, co ve výuce opravdu potřebujete.</p>
     <p class="pozn">Dotazník je anonymní a zabere asi 5 minut. Povinné otázky jsou označené hvězdičkou.</p>
@@ -27,7 +28,7 @@ window.DOTAZNIK = {
   otazky: [
     { id: 'role', typ: 'jedna', sloupec: 'Role ve škole', povinna: true, jine: true,
       otazka: 'Jaká je vaše role ve škole?',
-      volby: ['Učitel/ka 1. stupně', 'Učitel/ka 2. stupně', 'Vychovatel/ka', 'Asistent/ka pedagoga', 'Vedení školy', 'Nepedagogický pracovník'] },
+      volby: [{ t: 'Učitel/ka 1. stupně', ikona: '🧑‍🏫' }, { t: 'Učitel/ka 2. stupně', ikona: '👩‍🏫' }, { t: 'Vychovatel/ka', ikona: '🧸' }, { t: 'Asistent/ka pedagoga', ikona: '🤝' }, { t: 'Vedení školy', ikona: '🏫' }, { t: 'Nepedagogický pracovník', ikona: '🧰' }] },
 
     { id: 'jistota', typ: 'matice', sloupec: 'Jistota', povinna: true,
       otazka: 'Jak jistě se cítíte v těchto tématech?',
@@ -42,31 +43,31 @@ window.DOTAZNIK = {
 
     { id: 'ai_pouziti', typ: 'jedna', sloupec: 'Používá AI při práci', povinna: true,
       otazka: 'Používáte nástroje AI (ChatGPT, Gemini, Copilot apod.) při přípravě výuky nebo při práci?',
-      volby: ['Pravidelně', 'Občas', 'Zkoušel/a jsem to', 'Ne'] },
+      volby: [{ t: 'Pravidelně', ikona: '✅' }, { t: 'Občas', ikona: '🙂' }, { t: 'Zkoušel/a jsem to', ikona: '🧪' }, { t: 'Ne', ikona: '🚫' }] },
 
     { id: 'incident_rok', typ: 'jedna', sloupec: 'Řešil online situaci za poslední rok', povinna: true,
       otazka: 'Řešil/a jste za poslední rok situaci spojenou s online chováním žáků?',
-      volby: ['Ano', 'Ne', 'Nevím, zda by se to počítalo'] },
+      volby: [{ t: 'Ano', ikona: '✅' }, { t: 'Ne', ikona: '🚫' }, { t: 'Nevím, zda by se to počítalo', ikona: '🤔' }] },
 
     { id: 'incident_typ', typ: 'vice', sloupec: 'Typ situace', povinna: false, jine: true,
       zobrazit: { id: 'incident_rok', hodnoty: ['Ano', 'Nevím, zda by se to počítalo'] },
       otazka: 'O jakou situaci šlo?',
       napoveda: 'Můžete vybrat víc možností. Neuvádějte prosím jména.',
-      volby: ['Kyberšikana mezi žáky', 'Nevhodný obsah (videa, obrázky)', 'Kontakt s cizí osobou', 'Podvod nebo ukradený účet', 'Nadměrné používání mobilu nebo her', 'Šíření nepravdivých informací', 'Zneužití AI (úkoly, obrázky, deepfake)'] },
+      volby: [{ t: 'Kyberšikana mezi žáky', ikona: '🛡️' }, { t: 'Nevhodný obsah (videa, obrázky)', ikona: '🔞' }, { t: 'Kontakt s cizí osobou', ikona: '🕵️' }, { t: 'Podvod nebo ukradený účet', ikona: '🔓' }, { t: 'Nadměrné používání mobilu nebo her', ikona: '⏰' }, { t: 'Šíření nepravdivých informací', ikona: '📰' }, { t: 'Zneužití AI (úkoly, obrázky, deepfake)', ikona: '🤖' }] },
 
     { id: 'portal', typ: 'jedna', sloupec: 'Portál O2 Bezpečně v síti', povinna: true,
       otazka: 'Znáte portál O2 Bezpečně v síti (bezpecnevsiti.cz)?',
-      volby: ['Používám ho', 'Znám ho, ale nepoužívám', 'Neznám ho'] },
+      volby: [{ t: 'Používám ho', ikona: '✅' }, { t: 'Znám ho, ale nepoužívám', ikona: '👀' }, { t: 'Neznám ho', ikona: '❓' }] },
 
     { id: 'forma', typ: 'vice', sloupec: 'Preferovaná forma vzdělávání', povinna: true, max: 2,
       otazka: 'Jaká forma vzdělávání by vám nejvíc pomohla?',
       napoveda: 'Vyberte nejvýš 2 možnosti.',
-      volby: ['Praktický workshop ve škole', 'Online webinář', 'Hotové lekce a pracovní listy do výuky', 'Sdílení zkušeností s kolegy', 'Konzultace s odborníkem při konkrétní situaci'] },
+      volby: [{ t: 'Praktický workshop ve škole', ikona: '🛠️' }, { t: 'Online webinář', ikona: '💻' }, { t: 'Hotové lekce a pracovní listy do výuky', ikona: '📄' }, { t: 'Sdílení zkušeností s kolegy', ikona: '🗣️' }, { t: 'Konzultace s odborníkem při konkrétní situaci', ikona: '🎓' }] },
 
     { id: 'temata', typ: 'vice', sloupec: 'Témata pro školení', povinna: true, max: 3,
       otazka: 'Která témata jsou pro vás nejdůležitější?',
       napoveda: 'Vyberte nejvýš 3.',
-      volby: ['AI ve výuce a kritické myšlení', 'Jak poznat fake news a deepfake', 'Kyberšikana a jak reagovat', 'Bezpečná hesla, účty a soukromí', 'Sociální sítě a digitální stopa', 'Zdravé používání technologií (screentime)', 'Komunikace s rodiči o online bezpečí'] },
+      volby: [{ t: 'AI ve výuce a kritické myšlení', ikona: '🤖' }, { t: 'Jak poznat fake news a deepfake', ikona: '🕵️' }, { t: 'Kyberšikana a jak reagovat', ikona: '🛡️' }, { t: 'Bezpečná hesla, účty a soukromí', ikona: '🔒' }, { t: 'Sociální sítě a digitální stopa', ikona: '👣' }, { t: 'Zdravé používání technologií (screentime)', ikona: '⏰' }, { t: 'Komunikace s rodiči o online bezpečí', ikona: '👪' }] },
 
     { id: 'predmet', typ: 'text', sloupec: 'Kam by téma zařadil', povinna: false,
       otazka: 'Ve kterém předmětu nebo situaci byste téma dokázal/a zařadit do své výuky?' },

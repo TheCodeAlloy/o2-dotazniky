@@ -11,6 +11,7 @@
 <main class="wrap">
   <header class="top">
     <p class="skola">Základní škola zítřka, Česká Třebová</p>
+    <p class="hlavni-obrazek" aria-hidden="true">👪📱💬</p>
     <h1>Dotazník pro rodiče a prarodiče</h1>
     <p class="uvod">Připravujeme pro děti, učitele i rodiče vzdělávání o bezpečném internetu a umělé inteligenci. Zajímá nás, co řešíte doma a s čím by vám škola mohla pomoct.</p>
     <p class="pozn">Dotazník je anonymní a zabere asi 5 minut. E-mail na konci je nepovinný.</p>
@@ -27,43 +28,43 @@ window.DOTAZNIK = {
   otazky: [
     { id: 'kdo', typ: 'jedna', sloupec: 'Vyplňuje', povinna: true,
       otazka: 'Dotazník vyplňuje:',
-      volby: ['Rodič', 'Prarodič', 'Jiný člen rodiny'] },
+      volby: [{ t: 'Rodič', ikona: '👪' }, { t: 'Prarodič', ikona: '👵' }, { t: 'Jiný člen rodiny', ikona: '🧑' }] },
 
     { id: 'vek', typ: 'vice', sloupec: 'Věk dětí', povinna: true,
       otazka: 'Kolik let jsou vaše děti?',
       napoveda: 'Můžete vybrat víc možností.',
-      volby: ['Do 6 let', '6–10 let (1. stupeň)', '11–15 let (2. stupeň)', '15 let a starší'] },
+      volby: [{ t: 'Do 6 let', ikona: '🧸' }, { t: '6–10 let (1. stupeň)', ikona: '🎒' }, { t: '11–15 let (2. stupeň)', ikona: '📚' }, { t: '15 let a starší', ikona: '🎓' }] },
 
     { id: 'zarizeni', typ: 'vice', sloupec: 'Vlastní zařízení dítěte', povinna: true,
       otazka: 'Co má vaše dítě vlastní?',
       napoveda: 'Můžete vybrat víc možností.',
-      volby: ['Mobilní telefon', 'Chytré hodinky', 'Tablet', 'Počítač nebo notebook', 'Herní konzoli', 'Nic z toho'] },
+      volby: [{ t: 'Mobilní telefon', ikona: '📱' }, { t: 'Chytré hodinky', ikona: '⌚' }, { t: 'Tablet', ikona: '📲' }, { t: 'Počítač nebo notebook', ikona: '💻' }, { t: 'Herní konzoli', ikona: '🎮' }, { t: 'Nic z toho', ikona: '🚫' }] },
 
     { id: 'rozhovor', typ: 'jedna', sloupec: 'Jak často mluví o online světě', povinna: true,
       otazka: 'Jak často se s dítětem bavíte o tom, co dělá na mobilu nebo na internetu?',
-      volby: ['Skoro každý den', 'Několikrát za měsíc', 'Občas', 'Skoro nikdy'] },
+      volby: [{ t: 'Skoro každý den', ikona: '🗓️' }, { t: 'Několikrát za měsíc', ikona: '📅' }, { t: 'Občas', ikona: '🙂' }, { t: 'Skoro nikdy', ikona: '🤐' }] },
 
     { id: 'rozhovor_jak', typ: 'jedna', sloupec: 'Jak rozhovory probíhají', povinna: true,
       zobrazit: { id: 'rozhovor', hodnoty: ['Skoro každý den', 'Několikrát za měsíc', 'Občas'] },
       otazka: 'Jak tyto rozhovory obvykle probíhají?',
-      volby: ['Otevřeně a v klidu', 'Většinou dobře, někdy se pohádáme', 'Spíš napjatě, dítě o tom mluvit nechce'] },
+      volby: [{ t: 'Otevřeně a v klidu', ikona: '😊' }, { t: 'Většinou dobře, někdy se pohádáme', ikona: '😐' }, { t: 'Spíš napjatě, dítě o tom mluvit nechce', ikona: '😣' }] },
 
     { id: 'pravidla', typ: 'jedna', sloupec: 'Pravidla doma', povinna: true,
       otazka: 'Máte doma pravidla pro používání mobilu, internetu a AI?',
-      volby: ['Ano, dohodli jsme se na nich společně', 'Ano, určili jsme je my rodiče', 'Ne, pravidla nemáme'] },
+      volby: [{ t: 'Ano, dohodli jsme se na nich společně', ikona: '🤝' }, { t: 'Ano, určili jsme je my rodiče', ikona: '📋' }, { t: 'Ne, pravidla nemáme', ikona: '❌' }] },
 
     { id: 'kontrola', typ: 'jedna', sloupec: 'Rodičovská kontrola', povinna: true,
       otazka: 'Používáte rodičovskou kontrolu (omezení času, aplikací, obsahu)?',
-      volby: ['Ano', 'Ne, nepotřebujeme ji', 'Ne, nevím, jak ji nastavit'] },
+      volby: [{ t: 'Ano', ikona: '✅' }, { t: 'Ne, nepotřebujeme ji', ikona: '🙂' }, { t: 'Ne, nevím, jak ji nastavit', ikona: '❓' }] },
 
     { id: 'ai_dite', typ: 'jedna', sloupec: 'Používá dítě AI', povinna: true,
       otazka: 'Víte, zda vaše dítě používá umělou inteligenci (chatbot, AI v aplikacích a hrách)?',
-      volby: ['Ano, používá', 'Ne, nepoužívá', 'Nevím'] },
+      volby: [{ t: 'Ano, používá', ikona: '🤖' }, { t: 'Ne, nepoužívá', ikona: '🚫' }, { t: 'Nevím', ikona: '🤷' }] },
 
     { id: 'obavy', typ: 'vice', sloupec: 'Největší obavy', povinna: true, max: 3, jine: true,
       otazka: 'Co vás v online světě dětí nejvíc znepokojuje?',
       napoveda: 'Vyberte nejvýš 3.',
-      volby: ['Čas strávený u obrazovky', 'Nevhodný obsah', 'Kyberšikana', 'Kontakt s cizími lidmi', 'Podvody a ukradené účty', 'Fake news a deepfake', 'AI, kterou dítě nekriticky věří', 'Vliv na spánek a psychiku'] },
+      volby: [{ t: 'Čas strávený u obrazovky', ikona: '⏰' }, { t: 'Nevhodný obsah', ikona: '🔞' }, { t: 'Kyberšikana', ikona: '🛡️' }, { t: 'Kontakt s cizími lidmi', ikona: '🕵️' }, { t: 'Podvody a ukradené účty', ikona: '🔓' }, { t: 'Fake news a deepfake', ikona: '📰' }, { t: 'AI, kterou dítě nekriticky věří', ikona: '🤖' }, { t: 'Vliv na spánek a psychiku', ikona: '😴' }] },
 
     { id: 'jistota', typ: 'skala', sloupec: 'Jistota v radách dítěti (1–5)', povinna: true,
       otazka: 'Jak si věříte, že dítěti poradíte, když se mu online něco stane?',
@@ -71,12 +72,12 @@ window.DOTAZNIK = {
 
     { id: 'akce', typ: 'jedna', sloupec: 'Účast na besedě nebo webináři', povinna: true,
       otazka: 'Přišel/přišla byste na besedu nebo webinář o dětech a internetu?',
-      volby: ['Ano, osobně ve škole', 'Ano, online', 'Obojí mi vyhovuje', 'Spíš ne'] },
+      volby: [{ t: 'Ano, osobně ve škole', ikona: '🏫' }, { t: 'Ano, online', ikona: '💻' }, { t: 'Obojí mi vyhovuje', ikona: '👍' }, { t: 'Spíš ne', ikona: '🙅' }] },
 
     { id: 'cas', typ: 'jedna', sloupec: 'Vhodný čas', povinna: false,
       zobrazit: { id: 'akce', hodnoty: ['Ano, osobně ve škole', 'Ano, online', 'Obojí mi vyhovuje'] },
       otazka: 'Kdy vám to nejlépe vyhovuje?',
-      volby: ['Odpoledne (15–17 h)', 'Podvečer (17–19 h)', 'Večer (po 19 h)'] },
+      volby: [{ t: 'Odpoledne (15–17 h)', ikona: '🌤️' }, { t: 'Podvečer (17–19 h)', ikona: '🌆' }, { t: 'Večer (po 19 h)', ikona: '🌙' }] },
 
     { id: 'tema', typ: 'text', sloupec: 'Téma nebo otázka pro odborníka', povinna: false,
       otazka: 'Na co byste se chtěl/a odborníka zeptat?' },

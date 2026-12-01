@@ -11,12 +11,19 @@
  */
 
 var LISTY = {
-  zaci: 'Žáci 4.–9. třída',
-  zaci_tridy: 'Žáci 1.–3. třída (za třídu)',
+  zaci1: 'Žáci 1. třída',
+  zaci2: 'Žáci 2. třída',
+  zaci3: 'Žáci 3. třída',
+  zaci45: 'Žáci 4.–5. třída',
+  zaci6: 'Žáci 6. třída',
+  zaci79: 'Žáci 7.–9. třída',
   pracovnici: 'Pracovníci školy',
   rodice: 'Rodiče',
   verejnost: 'Veřejnost'
 };
+
+// Listy ze starších verzí dotazníků. Funkce setup je smaže, jen pokud jsou prázdné.
+var STARE_LISTY = ['Žáci', 'Žáci 4.–9. třída', 'Žáci 1.–3. třída (za třídu)'];
 
 var ZAKLADNI_SLOUPCE = ['Čas odeslání', 'Skupina', 'ID odpovědi'];
 
@@ -31,10 +38,12 @@ function setup() {
     list.setFrozenRows(1);
     list.getRange(1, 1, 1, list.getMaxColumns()).setFontWeight('bold').setWrap(true);
   });
-  var vychozi = ss.getSheetByName('List 1') || ss.getSheetByName('Sheet1');
-  if (vychozi && ss.getSheets().length > 1 && vychozi.getLastRow() === 0) {
-    ss.deleteSheet(vychozi);
-  }
+  ['List 1', 'Sheet1'].concat(STARE_LISTY).forEach(function (nazev) {
+    var stary = ss.getSheetByName(nazev);
+    if (stary && ss.getSheets().length > 1 && stary.getLastRow() <= 1) {
+      ss.deleteSheet(stary);
+    }
+  });
 }
 
 /** Kontrola, že webová aplikace běží (otevřete URL v prohlížeči). */

@@ -11,6 +11,7 @@
 <main class="wrap">
   <header class="top">
     <p class="skola">Základní škola zítřka, Česká Třebová</p>
+    <p class="hlavni-obrazek" aria-hidden="true">🌍🤖🛡️</p>
     <h1>Dotazník pro veřejnost</h1>
     <p class="uvod">Chystáme sérii bezplatných online webinářů o bezpečném internetu, podvodech a umělé inteligenci. Pomozte nám vybrat témata, která vás opravdu zajímají.</p>
     <p class="pozn">Dotazník je anonymní a zabere asi 4 minuty. E-mail na konci je nepovinný.</p>
@@ -28,11 +29,11 @@ window.DOTAZNIK = {
     { id: 'kdo', typ: 'vice', sloupec: 'Kdo vyplňuje', povinna: true, jine: true,
       otazka: 'Kdo jste?',
       napoveda: 'Můžete vybrat víc možností.',
-      volby: ['Rodič dítěte z jiné školy', 'Prarodič', 'Pedagog nebo vychovatel z jiné školy', 'Pracuji s dětmi nebo mládeží (DDM, kroužky, knihovna)', 'Senior', 'Zajímá mě to obecně'] },
+      volby: [{ t: 'Rodič dítěte z jiné školy', ikona: '👪' }, { t: 'Prarodič', ikona: '👵' }, { t: 'Pedagog nebo vychovatel z jiné školy', ikona: '🧑‍🏫' }, { t: 'Pracuji s dětmi nebo mládeží (DDM, kroužky, knihovna)', ikona: '🧩' }, { t: 'Senior', ikona: '👴' }, { t: 'Zajímá mě to obecně', ikona: '🌍' }] },
 
     { id: 'odkud', typ: 'jedna', sloupec: 'Odkud', povinna: true,
       otazka: 'Odkud jste?',
-      volby: ['Česká Třebová a okolí', 'Pardubický kraj', 'Brno a Jihomoravský kraj', 'Jinde v Česku'] },
+      volby: [{ t: 'Česká Třebová a okolí', ikona: '🏘️' }, { t: 'Pardubický kraj', ikona: '🗺️' }, { t: 'Brno a Jihomoravský kraj', ikona: '🏙️' }, { t: 'Jinde v Česku', ikona: '🇨🇿' }] },
 
     { id: 'jistota', typ: 'skala', sloupec: 'Jistota na internetu (1–5)', povinna: true,
       otazka: 'Jak jistě se cítíte na internetu?',
@@ -41,29 +42,29 @@ window.DOTAZNIK = {
     { id: 'podvod', typ: 'vice', sloupec: 'Setkal se s', povinna: true,
       otazka: 'Setkal/a jste se za poslední rok s něčím z tohoto?',
       napoveda: 'Můžete vybrat víc možností.',
-      volby: ['Podvodná SMS nebo e-mail', 'Falešný účet nebo profil', 'Podvodná reklama nebo e-shop', 'Telefonát od „banky“ nebo „policie“', 'Video nebo hlas vytvořený AI (deepfake)', 'Nic z toho'] },
+      volby: [{ t: 'Podvodná SMS nebo e-mail', ikona: '📩' }, { t: 'Falešný účet nebo profil', ikona: '🎭' }, { t: 'Podvodná reklama nebo e-shop', ikona: '🛒' }, { t: 'Telefonát od „banky“ nebo „policie“', ikona: '📞' }, { t: 'Video nebo hlas vytvořený AI (deepfake)', ikona: '🤖' }, { t: 'Nic z toho', ikona: '🚫' }] },
 
     { id: 'deepfake', typ: 'jedna', sloupec: 'Pozná obsah z AI', povinna: true,
       otazka: 'Poznáte, že obrázek, video nebo text vytvořila umělá inteligence?',
-      volby: ['Ano', 'Spíš ano', 'Spíš ne', 'Ne'] },
+      volby: [{ t: 'Ano', ikona: '✅' }, { t: 'Spíš ano', ikona: '🙂' }, { t: 'Spíš ne', ikona: '🙅' }, { t: 'Ne', ikona: '🚫' }] },
 
     { id: 'ai', typ: 'jedna', sloupec: 'Používá AI', povinna: true,
       otazka: 'Používáte sám/sama nástroje umělé inteligence (ChatGPT, Gemini, Copilot apod.)?',
-      volby: ['Pravidelně', 'Občas', 'Zkoušel/a jsem to', 'Ne'] },
+      volby: [{ t: 'Pravidelně', ikona: '✅' }, { t: 'Občas', ikona: '🙂' }, { t: 'Zkoušel/a jsem to', ikona: '🧪' }, { t: 'Ne', ikona: '🚫' }] },
 
     { id: 'temata', typ: 'vice', sloupec: 'Zajímavá témata webinářů', povinna: true, max: 3, jine: true,
       otazka: 'Která témata webinářů by vás zajímala?',
       napoveda: 'Vyberte nejvýš 3.',
-      volby: ['První mobil dítěte a rodičovská kontrola', 'AI doma: jak s dětmi mluvit o ChatGPT a spol.', 'Deepfake, hoaxy a podvody: jak nenaletět', 'Kyberšikana, sexting a co dělat, když se něco děje', 'AI a kritické myšlení ve výuce (pro pedagogy)', 'Bezpečně online pro seniory: phishing, falešné účty, podvodné SMS'] },
+      volby: [{ t: 'První mobil dítěte a rodičovská kontrola', ikona: '📱' }, { t: 'AI doma: jak s dětmi mluvit o ChatGPT a spol.', ikona: '🤖' }, { t: 'Deepfake, hoaxy a podvody: jak nenaletět', ikona: '🕵️' }, { t: 'Kyberšikana, sexting a co dělat, když se něco děje', ikona: '🛡️' }, { t: 'AI a kritické myšlení ve výuce (pro pedagogy)', ikona: '🧑‍🏫' }, { t: 'Bezpečně online pro seniory: phishing, falešné účty, podvodné SMS', ikona: '👵' }] },
 
     { id: 'forma', typ: 'jedna', sloupec: 'Forma účasti', povinna: true,
       otazka: 'Jak byste se chtěl/a zúčastnit?',
-      volby: ['Online webinář', 'Osobně v České Třebové', 'Obojí mi vyhovuje', 'Spíš se nezúčastním'] },
+      volby: [{ t: 'Online webinář', ikona: '💻' }, { t: 'Osobně v České Třebové', ikona: '🏫' }, { t: 'Obojí mi vyhovuje', ikona: '👍' }, { t: 'Spíš se nezúčastním', ikona: '🙅' }] },
 
     { id: 'cas', typ: 'jedna', sloupec: 'Vhodný čas', povinna: false,
       zobrazit: { id: 'forma', hodnoty: ['Online webinář', 'Osobně v České Třebové', 'Obojí mi vyhovuje'] },
       otazka: 'Kdy vám to nejlépe vyhovuje?',
-      volby: ['Dopoledne', 'Odpoledne (15–17 h)', 'Podvečer (17–19 h)', 'Večer (po 19 h)'] },
+      volby: [{ t: 'Dopoledne', ikona: '☀️' }, { t: 'Odpoledne (15–17 h)', ikona: '🌤️' }, { t: 'Podvečer (17–19 h)', ikona: '🌆' }, { t: 'Večer (po 19 h)', ikona: '🌙' }] },
 
     { id: 'email', typ: 'email', sloupec: 'E-mail pro pozvánky', povinna: false,
       otazka: 'Chcete dostat pozvánku na webináře? Zadejte e-mail (nepovinné).',

@@ -47,10 +47,32 @@
     return el('label', { className: 'volba', for: id }, deti);
   }
 
+  // Předčítání otázek (pro mladší žáky). Používá hlas prohlížeče v češtině.
+  var umiPredcitat = D.predcitat && 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+  function precti(text) {
+    try {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = 'cs-CZ';
+      u.rate = 0.9;
+      var hlas = window.speechSynthesis.getVoices().filter(function (v) { return /^cs/i.test(v.lang); })[0];
+      if (hlas) u.voice = hlas;
+      window.speechSynthesis.speak(u);
+    } catch (e) { /* předčítání není nutné pro vyplnění */ }
+  }
+
   function hlavicka(q, tag) {
     var nadpis = el(tag || 'legend', { className: 'nadpis' });
-    nadpis.textContent = q.otazka;
+    nadpis.appendChild(document.createTextNode(q.otazka));
     if (q.povinna) nadpis.appendChild(el('span', { className: 'povinne', 'aria-hidden': 'true', text: '*' }));
+    if (umiPredcitat) {
+      var btn = el('button', { type: 'button', className: 'precist', title: 'Přečíst nahlas', 'aria-label': 'Přečíst otázku nahlas', text: '🔊' });
+      btn.addEventListener('click', function () {
+        var moznosti = (q.volby || []).map(volbaText);
+        precti(q.otazka + (moznosti.length ? '. Možnosti: ' + moznosti.join(', ') + '.' : ''));
+      });
+      nadpis.appendChild(btn);
+    }
     return nadpis;
   }
 
@@ -286,6 +308,7 @@
   }
 
   // Sestavení stránky
+  if (D.mladsi) document.body.classList.add('mladsi');
   var form = el('form', { novalidate: 'novalidate' });
   D.otazky.forEach(function (q, i) { form.appendChild(vykresli(q, i)); });
   form.appendChild(el('div', { className: 'past', 'aria-hidden': 'true' }, [

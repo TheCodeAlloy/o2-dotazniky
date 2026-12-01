@@ -137,6 +137,24 @@ textarea:focus, input:focus, select:focus { outline: 2px solid var(--accent); ou
 
 footer { color: var(--muted); font-size: 14px; margin-top: 28px; }
 
+/* Předčítání a mladší žáci */
+.precist {
+  margin-left: 8px; vertical-align: middle;
+  font-size: 20px; line-height: 1; padding: 6px 8px;
+  border: 1px solid var(--line); border-radius: 8px; background: #fff; cursor: pointer;
+}
+.precist:hover { border-color: var(--accent); }
+body.mladsi { font-size: 20px; }
+body.mladsi h1 { font-size: 30px; }
+body.mladsi .otazka legend, body.mladsi .otazka .nadpis { font-size: 22px; }
+body.mladsi .volba { padding: 14px; font-size: 21px; }
+body.mladsi .volba .ikona { font-size: 40px; }
+body.mladsi .volba input { width: 26px; height: 26px; }
+body.mladsi .odeslat { font-size: 22px; padding: 16px 34px; }
+.hlavni-obrazek { font-size: 56px; line-height: 1; margin: 0 0 8px; }
+.pomoc { background: #fff7e6; border: 1px solid #f1d9a6; border-radius: var(--radius); padding: 12px 16px; margin-top: 20px; font-size: 16px; color: var(--text); }
+.karta .ikona { font-size: 34px; display: block; margin-bottom: 6px; }
+
 /* Rozcestník */
 .karty { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: 16px; }
 .karta {

@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dotazník pro žáky – 7.–9. třída</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <p class="skola">Základní škola zítřka, Česká Třebová · 7.–9. třída</p>
+    <p class="hlavni-obrazek" aria-hidden="true">📱🤖🕵️</p>
+    <h1>Ty, internet a umělá inteligence</h1>
+    <p class="uvod">Chystáme vzdělávání o bezpečnosti na internetu a umělé inteligenci a chceme, aby tě opravdu zajímalo. Dotazník je anonymní. Odpovídej upřímně.</p>
+    <p class="pozn">Vyplnění trvá asi 7 minut. Když něčemu nerozumíš, zeptej se paní učitelky nebo pana učitele.</p>
+  </header>
+
+  <div id="dotaznik"></div>
+
+  <p class="pomoc">Trápí tě něco, co se ti stalo na internetu? Řekni to rodičům nebo paní učitelce. Můžeš také zdarma a anonymně zavolat na <strong>Linku bezpečí 116 111</strong>.</p>
+  <footer>Dotazník slouží k přípravě projektu o bezpečném používání internetu a umělé inteligence. Odpovědi jsou anonymní.</footer>
+</main>
+
+<script>
+window.DOTAZNIK = {
+  "skupina": "zaci79",
+  "mladsi": false,
+  "predcitat": false,
+  "opakovat": "Vyplní další žák",
+  "podekovani": "Díky, že jsi nám pomohl/a! Tvoje odpovědi jsme uložili.",
+  "otazky": [
+    {
+      "id": "trida",
+      "typ": "jedna",
+      "sloupec": "Třída",
+      "povinna": true,
+      "mriz": true,
+      "velke": true,
+      "otazka": "Do které třídy chodíš?",
+      "volby": [
+        {
+          "t": "7. třída",
+          "ikona": "7️⃣"
+        },
+        {
+          "t": "8. třída",
+          "ikona": "8️⃣"
+        },
+        {
+          "t": "9. třída",
+          "ikona": "9️⃣"
+        }
+      ]
+    },
+    {
+      "id": "zarizeni",
+      "typ": "vice",
+      "sloupec": "Vlastní zařízení",
+      "povinna": true,
+      "mriz": true,
+      "otazka": "Co máš svoje vlastní?",
+      "napoveda": "Můžeš vybrat víc možností.",
+      "volby": [
+        {
+          "t": "Mobil",
+          "ikona": "📱"
+        },
+        {
+          "t": "Chytré hodinky",
+          "ikona": "⌚"
+        },
+        {
+          "t": "Tablet",
+          "ikona": "📲"
+        },
+        {
+          "t": "Počítač nebo notebook",
+          "ikona": "💻"
+        },
+        {
+          "t": "Herní konzoli",
+          "ikona": "🎮"
+        },
+        {
+          "t": "Nic z toho",
+          "ikona": "🚫"
+        }
+      ]
+    },
+    {
+      "id": "jak_dlouho",
+      "typ": "jedna",
+      "sloupec": "Čas online ve všední den",
+      "povinna": true,
+      "velke": true,
+      "otazka": "Kolik času jsi ve všední den na mobilu, počítači nebo konzoli (mimo školu)?",
+      "volby": [
+        {
+          "t": "Méně než 1 hodinu",
+          "ikona": "🕐"
+        },
+        {
+          "t": "1–2 hodiny",
+          "ikona": "🕑"
+        },
+        {
+          "t": "3–4 hodiny",
+          "ikona": "🕓"
+        },
+        {
+          "t": "Víc než 4 hodiny",
+          "ikona": "🕔"
+        }
+      ]
+    },
+    {
+      "id": "site",
+      "typ": "vice",
+      "sloupec": "Účty na sociálních sítích",
+      "povinna": true,
+      "mriz": true,
+      "otazka": "Na kterých sítích nebo aplikacích máš vlastní účet?",
+      "napoveda": "Můžeš vybrat víc možností.",
+      "volby": [
+        {
+          "t": "YouTube",
+          "ikona": "▶️"
+        },
+        {
+          "t": "TikTok",
+          "ikona": "🎵"
+        },
+        {
+          "t": "Instagram",
+          "ikona": "📸"
+        },
+        {
+          "t": "Snapchat",
+          "ikona": "👻"
+        },
+        {
+          "t": "WhatsApp nebo Messenger",
+          "ikona": "💬"
+        },
+        {
+          "t": "Discord",
+          "ikona": "🎧"
+        },
+        {
+          "t": "Roblox nebo jiná online hra s chatem",
+          "ikona": "🎮"
+        },
+        {
+          "t": "Nemám žádný",
+          "ikona": "🚫"
+        }
+      ]
+    },
+    {
+      "id": "co_dela",
+      "typ": "vice",
+      "sloupec": "Co dělá online",
+      "povinna": true,
+      "mriz": true,
+      "jine": true,
+      "otazka": "Co na internetu děláš nejčastěji?",
+      "napoveda": "Můžeš vybrat víc možností.",
+      "volby": [
+        {
+          "t": "Hraju hry",
+          "ikona": "🎮"
+        },
+        {
+          "t": "Koukám na videa",
+          "ikona": "▶️"
+        },
+        {
+          "t": "Píšu si s kamarády",
+          "ikona": "💬"
+        },
+        {
+          "t": "Hledám věci do školy",
+          "ikona": "📚"
+        },
+        {
+          "t": "Povídám si s umělou inteligencí",
+          "ikona": "🤖"
+        },
+        {
+          "t": "Poslouchám hudbu",
+          "ikona": "🎵"
+        },
+        {
+          "t": "Sociální sítě (TikTok, Instagram…)",
+          "ikona": "📸"
+        },
+        {
+          "t": "Natáčím nebo tvořím vlastní videa",
+          "ikona": "🎬"
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "typ": "jedna",
+      "sloupec": "Zkušenost s AI",
+      "povinna": true,
+      "velke": true,
+      "otazka": "Povídal/a sis někdy s umělou inteligencí? (například chatbot, hlasový asistent nebo postava ve hře, která odpovídá)",
+      "volby": [
+        {
+          "t": "Ano, často",
+          "ikona": "🤖"
+        },
+        {
+          "t": "Ano, jen párkrát",
+          "ikona": "🙂"
+        },
+        {
+          "t": "Ne",
+          "ikona": "🙅"
+        },
+        {
+          "t": "Nevím, co to je",
+          "ikona": "❓"
+        }
+      ]
+    },
+    {
+      "id": "ai_ucel",
+      "typ": "vice",
+      "sloupec": "K čemu používá AI",
+      "povinna": false,
+      "mriz": true,
+      "zobrazit": {
+        "id": "ai",
+        "hodnoty": [
+          "Ano, často",
+          "Ano, jen párkrát"
+        ]
+      },
+      "otazka": "K čemu umělou inteligenci používáš?",
+      "napoveda": "Můžeš vybrat víc možností.",
+      "volby": [
+        {
+          "t": "Domácí úkoly",
+          "ikona": "📝"
+        },
+        {
+          "t": "Vysvětlení učiva",
+          "ikona": "💡"
+        },
+        {
+          "t": "Zábava a povídání",
+          "ikona": "😄"
+        },
+        {
+          "t": "Obrázky nebo videa",
+          "ikona": "🎨"
+        },
+        {
+          "t": "Rady do života",
+          "ikona": "🧭"
+        },
+        {
+          "t": "Psaní textů nebo zpráv",
+          "ikona": "✍️"
+        }
+      ]
+    },
+    {
+      "id": "ai_overeni",
+      "typ": "jedna",
+      "sloupec": "Ověřuje odpovědi AI",
+      "povinna": false,
+      "velke": true,
+      "zobrazit": {
+        "id": "ai",
+        "hodnoty": [
+          "Ano, často",
+          "Ano, jen párkrát"
+        ]
+      },
+      "otazka": "Ověřuješ si, jestli má umělá inteligence pravdu?",
+      "volby": [
+        {
+          "t": "Ano, většinou",
+          "ikona": "✅"
+        },
+        {
+          "t": "Občas",
+          "ikona": "🤔"
+        },
+        {
+          "t": "Ne, věřím jí",
+          "ikona": "🙈"
+        }
+      ]
+    },
+    {
+      "id": "deepfake",
+      "typ": "jedna",
+      "sloupec": "Pozná deepfake",
+      "povinna": true,
+      "velke": true,
+      "otazka": "Poznáš video nebo fotku, kterou vytvořila umělá inteligence (deepfake)?",
+      "volby": [
+        {
+          "t": "Ano, většinou",
+          "ikona": "😎"
+        },
+        {
+          "t": "Spíš ne",
+          "ikona": "😐"
+        },
+        {
+          "t": "Ne",
+          "ikona": "😕"
+        },
+        {
+          "t": "Nevím, co to je",
+          "ikona": "❓"
+        }
+      ]
+    },
+    {
+      "id": "heslo",
+      "typ": "jedna",
+      "sloupec": "Sdílení hesla",
+      "povinna": true,
+      "velke": true,
+      "otazka": "Půjčil/a jsi někdy své heslo kamarádovi nebo spolužákovi?",
+      "volby": [
+        {
+          "t": "Ano",
+          "ikona": "🔓"
+        },
+        {
+          "t": "Ne",
+          "ikona": "🔒"
+        },
+        {
+          "t": "Nevzpomínám si",
+          "ikona": "🤷"
+        }
+      ]
+    },
+    {
+      "id": "neprijemne",
+      "typ": "jedna",
+      "sloupec": "Nepříjemný zážitek online",
+      "povinna": true,
+      "velke": true,
+      "otazka": "Zažil/a jsi za poslední rok na internetu něco nepříjemného (urážky, zesměšňování, nevhodný obsah, nátlak)?",
+      "volby": [
+        {
+          "t": "Ano",
+          "ikona": "😟"
+        },
+        {
+          "t": "Ne",
+          "ikona": "🙂"
+        },
+        {
+          "t": "Nechci říct",
+          "ikona": "🤐"
+        }
+      ]
+    },
+    {
+      "id": "kybersikana_videl",
+      "typ": "jedna",
+      "sloupec": "Viděl kyberšikanu",
+      "povinna": true,
+      "velke": true,
+      "otazka": "Viděl/a jsi, že se někdo online posmívá nebo ubližuje spolužákovi?",
+      "volby": [
+        {
+          "t": "Ano",
+          "ikona": "👀"
+        },
+        {
+          "t": "Ne",
+          "ikona": "🙂"
+        },
+        {
+          "t": "Nechci říct",
+          "ikona": "🤐"
+        }
+      ]
+    },
+    {
+      "id": "cizi_kontakt",
+      "typ": "jedna",
+      "sloupec": "Cizí člověk chtěl fotky nebo údaje",
+      "povinna": true,
+      "velke": true,
+      "otazka": "Chtěl po tobě někdy online cizí člověk fotky, osobní údaje nebo schůzku?",
+      "volby": [
+        {
+          "t": "Ano",
+          "ikona": "⚠️"
+        },
+        {
+          "t": "Ne",
+          "ikona": "🙂"
+        },
+        {
+          "t": "Nechci říct",
+          "ikona": "🤐"
+        }
+      ]
+    },
+    {
+      "id": "komu",
+      "typ": "vice",
+      "sloupec": "Komu by se svěřil",
+      "povinna": true,
+      "mriz": true,
+      "otazka": "Kdyby se ti na internetu stalo něco nepříjemného, komu bys to řekl/a?",
+      "napoveda": "Můžeš vybrat víc možností.",
+      "volby": [
+        {
+          "t": "Mámě nebo tátovi",
+          "ikona": "👪"
+        },
+        {
+          "t": "Paní učitelce / panu učiteli",
+          "ikona": "🏫"
+        },
+        {
+          "t": "Kamarádovi",
+          "ikona": "🤝"
+        },
+        {
+          "t": "Sourozenci",
+          "ikona": "🧒"
+        },
+        {
+          "t": "Umělé inteligenci",
+          "ikona": "🤖"
+        },
+        {
+          "t": "Lince bezpečí nebo jiné poradně",
+          "ikona": "☎️"
+        },
+        {
+          "t": "Nikomu",
+          "ikona": "🤐"
+        }
+      ]
+    },
+    {
+      "id": "pravidla",
+      "typ": "jedna",
+      "sloupec": "Pravidla doma",
+      "povinna": true,
+      "velke": true,
+      "otazka": "Máte doma pravidla, jak dlouho a co můžeš dělat na mobilu, tabletu nebo počítači?",
+      "volby": [
+        {
+          "t": "Ano",
+          "ikona": "✅"
+        },
+        {
+          "t": "Ne",
+          "ikona": "❌"
+        },
+        {
+          "t": "Nevím",
+          "ikona": "🤷"
+        }
+      ]
+    },
+    {
+      "id": "chci_vedet",
+      "typ": "vice",
+      "sloupec": "Co se chce naučit",
+      "povinna": false,
+      "mriz": true,
+      "max": 3,
+      "otazka": "O čem by ses chtěl/a dozvědět víc?",
+      "napoveda": "Vyber nejvýš 3.",
+      "volby": [
+        {
+          "t": "Bezpečná hesla a ukradené účty",
+          "ikona": "🔒"
+        },
+        {
+          "t": "Fake news a deepfake",
+          "ikona": "🕵️"
+        },
+        {
+          "t": "Jak používat AI do školy a kdy ne",
+          "ikona": "🤖"
+        },
+        {
+          "t": "Kyberšikana a jak se bránit",
+          "ikona": "🛡️"
+        },
+        {
+          "t": "Sociální sítě a digitální stopa",
+          "ikona": "👣"
+        },
+        {
+          "t": "Online podvody a nákupy",
+          "ikona": "💳"
+        },
+        {
+          "t": "Jak omezit čas na mobilu",
+          "ikona": "⏰"
+        },
+        {
+          "t": "Seznamování a cizí lidé online",
+          "ikona": "🧑‍🤝‍🧑"
+        }
+      ]
+    },
+    {
+      "id": "nazor",
+      "typ": "text",
+      "sloupec": "Vzkaz od žáka",
+      "povinna": false,
+      "otazka": "Chceš nám ještě něco napsat? (nepovinné)"
+    }
+  ]
+};
+</script>
+<script src="config.js"></script>
+<script src="dotaznik.js"></script>
+</body>
+</html>
