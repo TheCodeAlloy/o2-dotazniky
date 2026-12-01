@@ -309,6 +309,8 @@
 
   // Sestavení stránky
   if (D.mladsi) document.body.classList.add('mladsi');
+  // 1. a 2. třída: vše velkými písmeny (jen zobrazení, ukládané hodnoty se nemění).
+  if (D.velka) document.body.classList.add('velka');
   var form = el('form', { novalidate: 'novalidate' });
   D.otazky.forEach(function (q, i) { form.appendChild(vykresli(q, i)); });
   form.appendChild(el('div', { className: 'past', 'aria-hidden': 'true' }, [

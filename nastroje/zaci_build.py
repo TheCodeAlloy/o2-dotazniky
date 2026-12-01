@@ -229,7 +229,7 @@ window.DOTAZNIK = {data};
 """
 
 for s in STRANKY:
-    data = {"skupina": s["skupina"], "mladsi": s["mladsi"], "predcitat": s["uroven"] <= 3,
+    data = {"skupina": s["skupina"], "mladsi": s["mladsi"], "velka": s["uroven"] <= 2, "predcitat": s["uroven"] <= 3,
             "opakovat": "Vyplní další žák", "podekovani": "Díky, že jsi nám pomohl/a! Tvoje odpovědi jsme uložili.",
             "otazky": s["otazky"]()}
     js = json.dumps(data, ensure_ascii=False, indent=2)
